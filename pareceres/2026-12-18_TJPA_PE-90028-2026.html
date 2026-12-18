@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parecer · TJPA · PE 90028/2026</title>
+<style>
+  :root{
+    --bg:#faf9f7; --surface:#ffffff; --line:#e3e0da; --line-soft:#efece7;
+    --ink:#1a1917; --ink-2:#55504a; --ink-3:#8a837a;
+    --accent:#1a3a5c;
+    --ok:#1f7a4d; --ok-bg:#e8f4ee;
+    --warn:#a8740d; --warn-bg:#fbf2df;
+    --info:#154360; --info-bg:#e6eef4;
+    --no:#b03a2e; --no-bg:#fbeae8;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#131211; --surface:#1b1a18; --line:#302e2b; --line-soft:#252320;
+      --ink:#f2efe9; --ink-2:#b3aca2; --ink-3:#7d766d; --accent:#8fb4d4;
+      --ok:#6dba8d; --ok-bg:#16281f; --warn:#e0aa3e; --warn-bg:#2b2211;
+      --info:#7fa9c9; --info-bg:#14222c; --no:#e2705f; --no-bg:#2c1714;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#131211; --surface:#1b1a18; --line:#302e2b; --line-soft:#252320;
+    --ink:#f2efe9; --ink-2:#b3aca2; --ink-3:#7d766d; --accent:#8fb4d4;
+    --ok:#6dba8d; --ok-bg:#16281f; --warn:#e0aa3e; --warn-bg:#2b2211;
+    --info:#7fa9c9; --info-bg:#14222c; --no:#e2705f; --no-bg:#2c1714;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+           text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  h1{font-family:var(--serif);font-size:clamp(28px,4.5vw,42px);line-height:1.15;
+     font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--ink-2);margin:0 0 20px;font-size:17px}
+  .banner{border:1px solid var(--warn);background:var(--warn-bg);color:var(--ink);
+          border-radius:8px;padding:14px 18px;margin:0 0 28px;font-size:14.5px}
+  .banner strong{color:var(--warn)}
+  .verdict{border:1px solid var(--line);border-left:4px solid var(--vc,var(--accent));
+           background:var(--vbg,var(--surface));border-radius:10px;
+           padding:24px 28px;margin:0 0 44px}
+  .verdict.ok{--vc:var(--ok);--vbg:var(--ok-bg)}
+  .verdict.warn{--vc:var(--warn);--vbg:var(--warn-bg)}
+  .verdict.info{--vc:var(--info);--vbg:var(--info-bg)}
+  .verdict.no{--vc:var(--no);--vbg:var(--no-bg)}
+  .verdict h2{margin:0 0 6px;font-size:22px;font-weight:650;color:var(--vc);
+              letter-spacing:-.01em;font-family:var(--sans);
+              display:flex;align-items:center;gap:10px}
+  .verdict h2 .ico{font-size:19px;line-height:1}
+  .verdict p{margin:0;color:var(--ink-2)}
+  section{margin:0 0 48px}
+  h2.sec{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.1em;
+         text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;
+         padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h2.sec .n{font-family:var(--mono);color:var(--accent);margin-right:10px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+         gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+         overflow:hidden}
+  .fact{background:var(--surface);padding:16px 18px;outline:1px solid var(--line)}
+  .fact dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+           text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+  .fact dd{margin:0;font-size:15px;font-weight:520}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;
+          background:var(--surface)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:680px}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+     text-transform:uppercase;color:var(--ink-3);font-weight:500;
+     padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .src{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+       display:block;margin-top:3px}
+  .grp td{background:var(--line-soft);font-family:var(--mono);font-size:10.5px;
+          letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+          padding:9px 16px;font-weight:600}
+  .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+       letter-spacing:.06em;padding:3px 9px;border-radius:5px;white-space:nowrap}
+  .tag.ok{color:var(--ok);background:var(--ok-bg)}
+  .tag.warn{color:var(--warn);background:var(--warn-bg)}
+  .tag.info{color:var(--info);background:var(--info-bg)}
+  .tag.no{color:var(--no);background:var(--no-bg)}
+  .missing{color:var(--ink-3);font-style:italic}
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;
+          margin:0 0 22px}
+  .price{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:20px}
+  .price .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+              text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+  .price .val{font-family:var(--serif);font-size:26px;font-weight:600;
+              letter-spacing:-.02em;line-height:1.1}
+  .price .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+  .price.target{border-color:var(--accent)}
+  .price.target .val{color:var(--accent)}
+  .price.blocked .val{color:var(--ink-3);font-size:20px;font-style:italic}
+  .note-box{border:1px solid var(--line);border-left:3px solid var(--warn);
+            background:var(--surface);border-radius:8px;padding:16px 20px;
+            font-size:14.5px;color:var(--ink-2);margin:22px 0 0}
+  .note-box.no{border-left-color:var(--no)}
+  ul.checks{list-style:none;padding:0;margin:0}
+  ul.checks li{padding:12px 0 12px 26px;border-bottom:1px solid var(--line-soft);position:relative}
+  ul.checks li:last-child{border-bottom:0}
+  ul.checks li::before{content:"";position:absolute;left:6px;top:19px;width:6px;height:6px;
+                       border-radius:50%;background:var(--ink-3)}
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
+         font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+         display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media print{body{background:#fff}.wrap{padding:0;max-width:none}
+    .scroll,.verdict,.price,.facts{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Parecer de participação · atualizado em 18/12/2026</p>
+  <h1>Tribunal de Justiça do Estado do Pará</h1>
+  <p class="sub">Pregão Eletrônico 90028/2026 · sessão pública em 03/08/2026, 09h00</p>
+
+  <div class="banner">
+    <strong>Sessão encerrada.</strong> A abertura foi em 03/08/2026 e hoje é
+    18/12/2026. Passaram 137 dias. Este parecer é retrospectivo: serve para entender
+    o que faltava e o que levantar para o próximo certame parecido, não para decidir
+    entrada. O resultado da disputa <span class="missing">não foi localizado no texto
+    extraído</span>: a pasta do certame só tem o edital republicado, a relação de
+    itens e os esclarecimentos.
+    <br><br>
+    <strong>O que mudou desde o parecer de 26/08/2026.</strong> Esta versão substitui
+    a anterior. Entraram: as certificações obrigatórias da contratada (item 4.3.9 do
+    TR), as respostas do arquivo de esclarecimentos, o piso duro de Fator K 1,0
+    (item 3.3.12 do TR), a correção sobre empate ficto de EPP (item 6.20.1 do Edital)
+    e a situação das certidões na data de hoje. O veredito não mudou.
+    <br><br>
+    <strong>Material didático.</strong> A Norte Software é empresa fictícia e seus
+    documentos declaram não ter valor legal.
+  </div>
+
+  <div class="verdict no">
+    <h2><span class="ico">❌</span>NÃO PARTICIPAR</h2>
+    <p>Bloqueio estrutural na qualificação econômico-financeira. O item 3.3.4.2 do TR
+    exige patrimônio líquido ou capital social de no mínimo 10% do estimado:
+    R$ 5.434.439,24 no Lote 1 e R$ 667.175,41 no Lote 2. A Norte tem R$ 80.000,00 de
+    capital social e nenhum balanço patrimonial na documentação. A exigência é 68 vezes o capital no Lote 1 e 8,3 vezes no Lote 2. Além disso, a contratada precisa
+    apresentar ISO/IEC 27001, ISO 37301 e CMMI 3 ou MPS-BR C já existentes
+    (item 4.3.9 do TR), e a Norte não tem nenhuma das três.</p>
+  </div>
+
+  <section>
+    <h2 class="sec"><span class="n">01</span>Identificação do certame</h2>
+    <dl class="facts">
+      <div class="fact"><dt>Objeto</dt><dd>Desenvolvimento, sustentação e evolução de sistemas do TJPA, por alocação de perfis sem dedicação exclusiva<span class="src">capa do Edital</span></dd></div>
+      <div class="fact"><dt>Modalidade</dt><dd>Pregão, forma eletrônica, Lei 14.133/2021<span class="src">item 1 do Edital (preâmbulo)</span></dd></div>
+      <div class="fact"><dt>Processo / UASG</dt><dd>SEI 0006513-28.2026.8.14.0900 · UASG 925942<span class="src">capa do Edital</span></dd></div>
+      <div class="fact"><dt>Valor global estimado</dt><dd>R$ 61.016.146,51<span class="src">capa do Edital</span></dd></div>
+      <div class="fact"><dt>Lote 1 · Desenvolvimento</dt><dd>R$ 54.344.392,41 em 24 meses · 16 perfis<span class="src">tabela do Lote 1, TR; Relação de Itens</span></dd></div>
+      <div class="fact"><dt>Lote 2 · Teste e Qualidade</dt><dd>R$ 6.671.754,10 em 24 meses · 9 profissionais em 3 perfis<span class="src">tabela do Lote 2, TR; Relação de Itens</span></dd></div>
+      <div class="fact"><dt>Vigência</dt><dd>24 meses da assinatura<span class="src">item 5.1 do TR</span></dd></div>
+      <div class="fact"><dt>Modelo de remuneração</dt><dd>Fator K único sobre salários-base, teto 3,31<span class="src">item 3.3.9.1 do TR</span></dd></div>
+      <div class="fact"><dt>Critério</dt><dd>Menor preço por lote, modo aberto, intervalo mínimo de 0,30%<span class="src">capa do Edital; Relação de Itens</span></dd></div>
+      <div class="fact"><dt>Registro de preços</dt><dd>Não<span class="src">capa do Edital</span></dd></div>
+      <div class="fact"><dt>Tratamento ME/EPP</dt><dd>Sem participação exclusiva, mas com empate ficto de 5%<span class="src">itens 3.5, 3.6 e 6.20.1 do Edital</span></dd></div>
+      <div class="fact"><dt>Lotes 1 e 2 à mesma empresa</dt><dd>Vedado, inclusive para o mesmo grupo econômico<span class="src">item 3.2.3.1 do TR</span></dd></div>
+      <div class="fact"><dt>Garantia contratual</dt><dd>5% do valor anual: R$ 1.358.609,81 no Lote 1, R$ 166.793,85 no Lote 2<span class="src">itens 6.1 e 6.1.1 do TR</span></dd></div>
+      <div class="fact"><dt>Prazo recursal</dt><dd>3 dias úteis da intimação ou da ata<span class="src">item 10.2 do Edital</span></dd></div>
+      <div class="fact"><dt>Esclarecimentos e impugnação</dt><dd>até 29/07/2026, 23h59. Encerrado<span class="src">capa do Edital</span></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">02</span>Cruzamento requisito a requisito</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Requisito</th><th>Exigido</th><th>Comprovado pela Norte</th>
+          <th>Documento</th><th>Situação</th>
+        </tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">Qualificação econômico-financeira · cumulativa por força do item 3.3.5 do TR</td></tr>
+          <tr>
+            <td>PL ou capital social mínimo<span class="src">item 3.3.4.2 do TR</span></td>
+            <td>10% do estimado<br>R$ 5.434.439,24 (Lote 1)<br>R$ 667.175,41 (Lote 2)</td>
+            <td>R$ 80.000,00 de capital social<span class="src">Lote 1: 5.434.439,24 ÷ 80.000 = 67,9×. Lote 2: 667.175,41 ÷ 80.000 = 8,3×</span></td>
+            <td>08-simplificada</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Balanço, DRE e demonstrações dos 2 últimos exercícios, registrados na Junta ou via ECD<span class="src">itens 3.3.3.2 a 3.3.3.2.3 do TR</span></td>
+            <td>obrigatório, vedado balancete ou balanço provisório</td>
+            <td class="missing">ausente na documentação</td>
+            <td>—</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>LG, SG e LC maiores que 1,0<span class="src">item 3.3.4.1 do TR</span></td>
+            <td>os três, cumulativos</td>
+            <td class="missing">não calculáveis sem balanço</td>
+            <td>—</td>
+            <td><span class="tag warn">NÃO LOCALIZADO</span></td>
+          </tr>
+          <tr>
+            <td>CCL ou capital de giro<span class="src">item 3.3.4.3 do TR</span></td>
+            <td>16,66% do anualizado do lote<br>R$ 4.526.887,89 (Lote 1)<br>R$ 555.757,12 (Lote 2)</td>
+            <td class="missing">não localizado no texto extraído</td>
+            <td>—</td>
+            <td><span class="tag warn">NÃO LOCALIZADO</span></td>
+          </tr>
+          <tr>
+            <td>PL versus contratos vigentes<span class="src">itens 3.3.4.4 e 3.3.4.4.1 do TR</span></td>
+            <td>PL não inferior a 1/12 dos contratos vigentes, com declaração formal dos compromissos</td>
+            <td class="missing">sem PL apurado e sem a declaração</td>
+            <td>—</td>
+            <td><span class="tag warn">NÃO LOCALIZADO</span></td>
+          </tr>
+          <tr>
+            <td>Certidão negativa de falência<span class="src">item 3.3.3.1 do TR</span></td>
+            <td>emitida há no máximo 60 dias, ou no prazo definido no próprio documento</td>
+            <td>nada consta no TJSE, emitida em 01/08/2026, validade declarada até 28/01/2027</td>
+            <td>07-civil</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+
+          <tr class="grp"><td colspan="5">Qualificação técnica · Lote 1</td></tr>
+          <tr>
+            <td>Desenvolvimento, manutenção ou sustentação, com concepção, análise, projeto, implementação, testes, implantação e documentação<span class="src">item 3.3.7.1.1 do TR</span></td>
+            <td>comprovar execução</td>
+            <td>A1 cobre concepção, projeto, desenvolvimento, testes, implantação e documentação; A2 cobre desenvolvimento, sustentação e evolução</td>
+            <td>A1, A2</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Métodos de desenvolvimento, preferencialmente ágeis (Scrum, Kanban, XP, TDD, FDD)<span class="src">item 3.3.7.1.2 do TR</span></td>
+            <td>práticas e metodologias</td>
+            <td>A1 Scrum com sprints, burndown, review e retrospectiva; A2 Scrum, Kanban e TDD</td>
+            <td>A1, A2</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Integração entre sistemas, versionamento, controle de mudanças e gestão de backlog<span class="src">item 3.3.7.1.3 do TR</span></td>
+            <td>atuação comprovada</td>
+            <td>A2 declara Git, backlog do produto e release plan; A1 declara API REST e backlog</td>
+            <td>A1, A2</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Processos de engenharia baseados em modelo de maturidade (CMMI, MPS.BR ou equivalente), com métricas de qualidade<span class="src">item 3.3.7.1.4 do TR</span></td>
+            <td>evidenciar nos atestados<span class="src">esclarecimento de 20/07/2026: certificação MPS-BR nível C ou superior basta para este item</span></td>
+            <td class="missing">não consta em nenhum atestado, e a empresa não tem a certificação</td>
+            <td>—</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Segurança da informação e desenvolvimento seguro (Security by Design, DevSecOps, família ISO/IEC 27000)<span class="src">item 3.3.7.1.5 do TR</span></td>
+            <td>evidenciar nos atestados</td>
+            <td class="missing">não consta em nenhum atestado</td>
+            <td>—</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Volume mínimo em 12 meses, métricas alternativas<span class="src">itens 3.3.7.2.1 e 3.3.7.2.3 do TR</span></td>
+            <td>433 PF <em>ou</em> 29 perfis <em>ou</em> 5.192 horas</td>
+            <td><strong>1.400 PF em 12 meses</strong>, nativos, sem conversão: 1.400 ÷ 433 = 3,23× o mínimo.<span class="src">alternativa: A2 tem 14.400 h em 24 meses, 7.200 h por 12 meses; 7.200 ÷ 5.192 = 1,39×</span></td>
+            <td>A1 (e A2)</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Vedação a atestado medido em UST ou que exija conversão<span class="src">item 3.3.7.2.4 do TR</span></td>
+            <td>só PF, perfis ou horas nativos</td>
+            <td>A1 é PF nativo. A2 declara 14.400 horas como número principal, mas cita equivalência com UST e só fecha os 12 meses por média de 24<span class="src">por isso o A1 é o atestado principal e o A2 fica como reforço</span></td>
+            <td>A1, A2</td>
+            <td><span class="tag warn">PARCIAL</span></td>
+          </tr>
+          <tr>
+            <td>Tecnologia do Anexo IV<span class="src">item 3.3.7.2.1 do TR</span></td>
+            <td>ao menos uma</td>
+            <td>Java e PostgreSQL, presentes nos dois atestados e na lista de sistemas do Anexo IV (Java 21, PostgreSQL)</td>
+            <td>A1, A2</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Emitente do atestado<span class="src">item 3.3.7 do TR</span></td>
+            <td>pessoa jurídica de direito público ou privado</td>
+            <td>ILS e Cia. Ribeira, ambas de direito privado<span class="src">ressalva de homonímia no A1, ver seção 05</span></td>
+            <td>A1, A2</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Atestado não pode se limitar a helpdesk, service desk ou suporte de infraestrutura<span class="src">item 3.3.7.3.1 do TR</span></td>
+            <td>incompatível com o objeto</td>
+            <td>A1 e A2 são de desenvolvimento. O A3, de service desk, fica fora e não conta nada aqui</td>
+            <td>A1, A2</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Declaração de pleno conhecimento das condições do objeto<span class="src">item 3.3.6 do TR</span></td>
+            <td>declaração formal</td>
+            <td class="missing">não localizada na documentação. É documento que a própria empresa redige e assina</td>
+            <td>—</td>
+            <td><span class="tag warn">NÃO LOCALIZADO</span></td>
+          </tr>
+
+          <tr class="grp"><td colspan="5">Qualificação técnica · Lote 2</td></tr>
+          <tr>
+            <td>Volume mínimo de teste e qualidade em 12 meses<span class="src">item 3.3.7.2.2 do TR</span></td>
+            <td>5 perfis de QA <em>ou</em> 792 horas de teste</td>
+            <td class="missing">testes aparecem como atividade no A1 e no A2, mas sem horas nem perfis de QA quantificados em separado</td>
+            <td>—</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+
+          <tr class="grp"><td colspan="5">Certificações da contratada · não são habilitação, mas valem para os dois lotes (esclarecimento de 28/07/2026)</td></tr>
+          <tr>
+            <td>ISO/IEC 27001, em nome da executora, sem equivalente aceito<span class="src">itens 4.3.9.1 e 4.3.10.1 do TR</span></td>
+            <td>até o fim da ambientação, 30 dias corridos da reunião inicial. O prazo não serve para certificar do zero (item 4.3.10.1.1)</td>
+            <td class="missing">não possui</td>
+            <td>contexto, seção 4</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>ISO 37301 ou equivalente de compliance auditado por terceira parte<span class="src">itens 4.3.9.2 e 4.3.9.2.2 do TR</span></td>
+            <td>mesmo prazo de 30 dias<span class="src">esclarecimento de 28/07/2026: ISO/IEC 20000-1 sozinha não vale como equivalente</span></td>
+            <td class="missing">não possui</td>
+            <td>contexto, seção 4</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>CMMI nível 3 ou MPS-BR SW nível C, sem equivalente aceito<span class="src">itens 4.3.9.3, 4.3.10.2 e 4.3.11 do TR</span></td>
+            <td>até 60 dias da assinatura. Depois disso, glosa de 10% da fatura mensal; aos 180 dias, inexecução parcial</td>
+            <td class="missing">não possui</td>
+            <td>contexto, seção 4</td>
+            <td><span class="tag no">NÃO ATENDE</span></td>
+          </tr>
+
+          <tr class="grp"><td colspan="5">Habilitação jurídica, fiscal e trabalhista</td></tr>
+          <tr>
+            <td>Contrato social em vigor registrado na Junta, com documento dos administradores<span class="src">item 8.19.3 do Edital</span></td>
+            <td>ato constitutivo e alterações</td>
+            <td>há certidão simplificada da JUCESE; o contrato social em si <span class="missing">não foi localizado na documentação</span></td>
+            <td>08-simplificada</td>
+            <td><span class="tag warn">PARCIAL</span></td>
+          </tr>
+          <tr>
+            <td>Inscrição no CNPJ<span class="src">item 8.20.1 do Edital</span></td>
+            <td>prova de inscrição</td>
+            <td>CNPJ 32.847.119/0001-64, situação ativa</td>
+            <td>01-cnpj</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Regularidade federal RFB/PGFN<span class="src">item 8.20.2 do Edital</span></td>
+            <td>certidão conjunta válida</td>
+            <td>negativa, válida até 28/01/2027</td>
+            <td>02-rfb</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Regularidade com o FGTS<span class="src">item 8.20.3 do Edital</span></td>
+            <td>CRF válido</td>
+            <td>regular na sessão de 03/08/2026.<span class="src">venceu em 30/08/2026; hoje, 18/12/2026, está vencida</span></td>
+            <td>03-fgts</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Débitos trabalhistas (CNDT)<span class="src">item 8.20.4 do Edital</span></td>
+            <td>certidão negativa</td>
+            <td>negativa, válida até 28/01/2027</td>
+            <td>04-trabalhista</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Regularidade estadual<span class="src">itens 8.20.5 e 8.20.6 do Edital</span></td>
+            <td>certidão ou declaração de isenção da Fazenda</td>
+            <td>SEFAZ/SE: isento, sem pendência, válida até 28/01/2027</td>
+            <td>06-estadual</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+          <tr>
+            <td>Regularidade municipal<span class="src">item 8.20.5 do Edital</span></td>
+            <td>certidão válida</td>
+            <td>quite em Aracaju na sessão de 03/08/2026.<span class="src">venceu em 30/09/2026; hoje, 18/12/2026, está vencida</span></td>
+            <td>05-municipal</td>
+            <td><span class="tag ok">ATENDE</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <strong>Como ler a situação das certidões.</strong> A coluna reflete a data da
+      sessão, 03/08/2026, que é a que valia para este certame. Na data de hoje duas
+      delas já venceram (FGTS e municipal) e precisam ser reemitidas antes de
+      qualquer novo edital.
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">03</span>Lacunas e pendências</h2>
+    <ul class="checks">
+      <li><strong>Capital social ou patrimônio líquido de R$ 5.434.439,24 (Lote 1) ou R$ 667.175,41 (Lote 2).</strong> É o bloqueio. Só se resolve com aporte e registro. Com capital de R$ 80.000,00, a mesma regra de 10% trava qualquer certame com estimado acima de R$ 800.000,00 (80.000 ÷ 10%).</li>
+      <li><strong>Balanço patrimonial dos dois últimos exercícios, registrado.</strong> Não está na documentação. Sem ele, quatro requisitos econômicos ficam sem resposta de uma vez. É o documento de maior retorno para levantar, e depois passar pelo <code>/edital-delta mapear</code>.</li>
+      <li><strong>Três certificações que a contratada precisa ter prontas.</strong> ISO/IEC 27001, ISO 37301 (ou equivalente de compliance) e CMMI 3 ou MPS-BR C. O edital diz com todas as letras que os prazos de 30 e 60 dias não são para começar a certificação do zero (itens 4.3.10.1.1 e 4.3.10.2.1 do TR). O parecer anterior não trazia este ponto.</li>
+      <li><strong>Evidência de modelo de maturidade nos atestados.</strong> Nenhum atestado cita CMMI, MPS.BR ou equivalente. O esclarecimento de 20/07/2026 aceitou a certificação MPS-BR C como prova suficiente do item 3.3.7.1.4, então a certificação resolveria duas linhas de uma vez.</li>
+      <li><strong>Evidência de desenvolvimento seguro nos atestados.</strong> DevSecOps, Security by Design ou ISO 27000 precisam constar no texto do atestado (item 3.3.7.1.5 do TR). Peça a inclusão nos próximos atestados, com data de hoje e descrição do que foi de fato executado. Nada de documento retroativo.</li>
+      <li><strong>Testes quantificados em separado.</strong> A1 e A2 mencionam testes, mas sem horas nem perfis de QA. É o que fecharia o Lote 2 em outro certame.</li>
+      <li><strong>Certidões vencidas hoje.</strong> CRF do FGTS (venceu em 30/08/2026) e certidão municipal de Aracaju (venceu em 30/09/2026). Reemitir e remapear. As demais vencem em 28/01/2027, daqui a 41 dias.</li>
+      <li><strong>Contrato social e declaração do item 3.3.6 do TR.</strong> Não estão na pasta de documentos. São simples de juntar.</li>
+      <li><strong>Interpretação do item 3.3.7.1 do TR.</strong> O texto diz que os atestados devem contemplar os cinco pontos "de forma cumulativa ou não". A redação é ambígua e decide se os itens 3.3.7.1.4 e 3.3.7.1.5 derrubam a habilitação técnica. Resposta específica sobre esse trecho <span class="missing">não localizada no texto extraído</span> dos esclarecimentos. O prazo para perguntar acabou em 29/07/2026.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">04</span>Sugestão de preço</h2>
+    <div class="prices">
+      <div class="price blocked">
+        <p class="lbl">Break-even da Norte</p>
+        <p class="val">não calculado</p>
+        <p class="note">Faltam os parâmetros de custo. Ver o bloqueio abaixo.</p>
+      </div>
+      <div class="price blocked">
+        <p class="lbl">Piso defensável e alvo</p>
+        <p class="val">não calculados</p>
+        <p class="note">Dependem do break-even.</p>
+      </div>
+      <div class="price">
+        <p class="lbl">Limites do edital · Lote 1</p>
+        <p class="val">K 1,655 a 3,31</p>
+        <p class="note">Abaixo de 1,655 há indício de inexequibilidade (item 7.9 do Edital). Acima de 3,31, desclassificação (item 3.3.9.1 do TR).</p>
+      </div>
+    </div>
+
+    <div class="note-box no">
+      <strong>Precificação bloqueada.</strong> Os limites acima são do edital, não são
+      recomendação para a Norte. A seção 5 do <code>empresa/00-CONTEXTO.md</code> está
+      em branco. Faltam: tributos sobre receita, overhead, margem alvo, regime de
+      contratação da equipe (CLT ou PJ) e custo direto por perfil. Sem isso, qualquer
+      número seria invenção.
+    </div>
+
+    <div class="scroll" style="margin-top:22px">
+      <table>
+        <thead><tr><th>Linha</th><th>Conta</th><th>Lote 1</th><th>Lote 2</th></tr></thead>
+        <tbody>
+          <tr><td>Valor mensal máximo no teto<span class="src">tabelas dos lotes, TR</span></td><td>soma de quantidade × salário-base × 3,31</td><td>R$ 2.264.349,68</td><td>R$ 277.989,75</td></tr>
+          <tr><td>Massa salarial mensal de referência</td><td>valor mensal ÷ 3,31</td><td>R$ 684.093,56</td><td>R$ 83.984,82</td></tr>
+          <tr><td>Valor anual</td><td>× 12</td><td>R$ 27.172.196,20</td><td>R$ 3.335.877,05</td></tr>
+          <tr><td><strong>Valor total estimado</strong></td><td>× 24 meses</td><td><strong>R$ 54.344.392,41</strong></td><td><strong>R$ 6.671.754,10</strong></td></tr>
+          <tr><td>Indício de inexequibilidade<span class="src">item 7.9 do Edital</span></td><td>50% do orçado, K 1,655</td><td>R$ 27.172.196,21</td><td>R$ 3.335.877,05</td></tr>
+          <tr><td>Desclassificação técnica<span class="src">item 3.3.12 do TR</span></td><td>K abaixo de 1,0</td><td>abaixo de R$ 16.418.245,44</td><td>abaixo de R$ 2.015.635,68</td></tr>
+          <tr><td>Garantia contratual<span class="src">item 6.1 do TR</span></td><td>5% do valor anual</td><td>R$ 1.358.609,81</td><td>R$ 166.793,85</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <strong>Como o preço funciona aqui.</strong> A disputa inteira é um número só, o
+      Fator K, idêntico para todos os perfis. Cotar K diferente por perfil
+      desclassifica (item 3.3.9.1 do TR). Os dois pisos têm peso diferente: abaixo de
+      50% do orçado a proposta vai para diligência e a licitante pode provar que
+      aguenta (itens 7.9.1 do Edital e 3.3.11.2 do TR); abaixo de K 1,0 é
+      desclassificação direta (item 3.3.12 do TR). Os esclarecimentos confirmam que
+      K abaixo de 1 é o único critério objetivo de corte. A vencedora ainda entrega
+      planilha de custos própria, no regime que adotar, CLT ou PJ (item 3.3.10.1 do
+      TR), então o lance precisa nascer de uma conta que feche.
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">05</span>Riscos e observações</h2>
+    <ul class="checks">
+      <li><strong>Escala operacional.</strong> O Lote 1 prevê 16 perfis com valor mensal de R$ 2,26 milhões no teto. A Norte tem 28 pessoas. O Lote 2, com 9 profissionais, é o que cabe no tamanho da empresa, mas é justamente onde falta atestado de QA.</li>
+      <li><strong>Garantia.</strong> R$ 1.358.609,81 no Lote 1, 17 vezes o capital social, por seguro-garantia entregue em até um mês da homologação e antes da assinatura (item 6.2 do TR). No Lote 2, R$ 166.793,85, pouco mais de 2 vezes o capital.</li>
+      <li><strong>EPP tem empate ficto, ao contrário do que dizia o parecer anterior.</strong> A Relação de Itens marca "Tratamento Diferenciado: Não", o que afasta cota e exclusividade (item 3.5 do Edital). Mas o item 6.20.1 do Edital mantém o empate ficto: proposta de ME/EPP até 5% acima da melhor é considerada empatada. Para usar, a empresa marca a declaração no sistema (item 4.6 do Edital). Não muda o veredito, porque a Norte não chega à fase de lances habilitável.</li>
+      <li><strong>Homonímia no A1.</strong> A assinante do atestado do ILS, Helena Vasconcelos, tem o mesmo nome da sócia administradora da Norte. O item 3.3.13 do TR autoriza diligência sobre autenticidade, com pedido de contratos, ordens de serviço e termos de aceite. Confira antes de usar o A1 como atestado principal.</li>
+      <li><strong>O A3 não soma.</strong> Atestado de service desk em edital de fábrica cai direto na vedação do item 3.3.7.3.1 do TR. Guarde para certame de suporte.</li>
+      <li><strong>Onde a Norte é forte.</strong> No volume ela passa com folga, 1.400 PF contra 433 exigidos, em métrica nativa, imune à vedação de conversão do item 3.3.7.2.4. Os esclarecimentos reforçaram que atestado em UST não entra. O problema deste edital foi porte e certificação.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">06</span>Preço médio de mercado para um contrato como este</h2>
+
+    <p style="margin:0 0 20px;color:var(--ink-2)">Toda a faixa abaixo sai do Anexo IV
+    do edital (Estudo Técnico de Referenciamento Salarial), que documenta a pesquisa
+    de preços do TJPA e cita a referência do TCU. Os salários-base vêm da Portaria
+    SGD/MGI 6.040/2025, segundo o item 5 do mesmo anexo. Valores do Lote 1, calculados
+    sobre a massa salarial de R$ 684.093,56 por mês.</p>
+
+    <div class="prices">
+      <div class="price">
+        <p class="lbl">Faixa TCU · Judiciário</p>
+        <p class="val">K 1,94 a 2,85</p>
+        <p class="note">Contratos de alta complexidade no Judiciário.<span class="src">Acórdão 371/2022-TCU-Plenário, citado no Anexo IV, item 4</span></p>
+      </div>
+      <div class="price target">
+        <p class="lbl">Média de mercado</p>
+        <p class="val">K 2,395</p>
+        <p class="note">Ponto médio da faixa: (1,94 + 2,85) ÷ 2.</p>
+      </div>
+      <div class="price">
+        <p class="lbl">Lote 1 em 24 meses nessa média</p>
+        <p class="val">R$ 39,3 mi</p>
+        <p class="note">72,4% do estimado, cerca de R$ 1,64 milhão por mês.</p>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Cenário</th><th>Fator K</th><th>Mensal</th><th>Total em 24 meses</th>
+          <th>% do estimado</th><th>Fonte</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>Desclassificação técnica</td><td>1,000</td>
+            <td>R$ 684.093,56</td><td>R$ 16,42 mi</td><td>30,2%</td>
+            <td class="src" style="display:table-cell">item 3.3.12 do TR</td>
+          </tr>
+          <tr>
+            <td>Indício de inexequibilidade</td><td>1,655</td>
+            <td>R$ 1.132.174,84</td><td>R$ 27,17 mi</td><td>50,0%</td>
+            <td class="src" style="display:table-cell">item 7.9 do Edital</td>
+          </tr>
+          <tr>
+            <td>Piso da faixa de mercado</td><td>1,940</td>
+            <td>R$ 1.327.141,50</td><td>R$ 31,85 mi</td><td>58,6%</td>
+            <td class="src" style="display:table-cell">Acórdão 371/2022-TCU, via Anexo IV, item 4</td>
+          </tr>
+          <tr>
+            <td>Necessidade técnica declarada</td><td>2,100</td>
+            <td>R$ 1.436.596,47</td><td>R$ 34,48 mi</td><td>63,4%</td>
+            <td class="src" style="display:table-cell">Anexo IV, item 4.1</td>
+          </tr>
+          <tr style="background:var(--info-bg)">
+            <td><strong>Média de mercado</strong></td><td><strong>2,395</strong></td>
+            <td><strong>R$ 1.638.404,07</strong></td><td><strong>R$ 39,32 mi</strong></td>
+            <td><strong>72,4%</strong></td>
+            <td class="src" style="display:table-cell">média de 1,94 e 2,85</td>
+          </tr>
+          <tr>
+            <td>Teto da faixa de mercado</td><td>2,850</td>
+            <td>R$ 1.949.666,64</td><td>R$ 46,79 mi</td><td>86,1%</td>
+            <td class="src" style="display:table-cell">Acórdão 371/2022-TCU, via Anexo IV, item 4</td>
+          </tr>
+          <tr>
+            <td>Teto do edital</td><td>3,310</td>
+            <td>R$ 2.264.349,68</td><td>R$ 54,34 mi</td><td>100,0%</td>
+            <td class="src" style="display:table-cell">Anexo IV, item 4; item 3.3.9.1 do TR</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <strong>O que compõe esse multiplicador.</strong> O Anexo IV, item 4.1, abre a
+      conta: encargos sociais e trabalhistas de 75% a 85% sobre o salário-base,
+      benefícios de 15% a 20%, custos indiretos e tributos em torno de 15%, margem e
+      contingência em torno de 10%. O edital conclui que a necessidade técnica fica
+      acima de 2,10. Quem oferta abaixo disso está comprimindo encargo, benefício ou
+      margem, e precisa saber qual dos três.
+    </div>
+
+    <div class="note-box">
+      <strong>O teto do edital está acima da referência do TCU.</strong> A faixa do
+      Acórdão 371/2022 vai até 2,85 e o TJPA fixou 3,31: 3,31 ÷ 2,85 = 1,16, ou 16%
+      acima do topo. O Anexo IV justifica a diferença por dois fatores: a conta
+      vinculada da Resolução CNJ 651/2025 e os encargos da convenção coletiva de
+      Belém. Só que o próprio TR, no item 4.8.3.1, declara a Resolução CNJ 651/2025
+      inaplicável a esta contratação e diz que não haverá conta vinculada (item
+      4.8.3). Uma das duas justificativas do teto, portanto, não se aplica ao
+      contrato. A leitura prática é que há folga real entre o teto e o que o mercado
+      costuma praticar: uma disputa que termine perto de K 2,4 seria normal.
+    </div>
+
+    <div class="note-box no">
+      <strong>Duas ressalvas antes de usar esse número.</strong> Primeira: a
+      composição do Anexo IV é de regime CLT. O edital deixa a licitante escolher
+      CLT, PJ ou cooperativa (item 3.3.9.2 do TR), e o regime da equipe da Norte não
+      está informado no contexto. A média de 2,395 é referência de mercado, não é o
+      custo dela. Segunda: média de mercado diz onde a disputa costuma parar, não se
+      a empresa aguenta chegar lá. Ela não substitui o cálculo da seção 04, que segue
+      bloqueado.
+    </div>
+  </section>
+
+  <footer>
+    <span>Norte Software Ltda. · CNPJ 32.847.119/0001-64 · material didático sem valor legal</span>
+    <span>Gerado por edital-delta · 18/12/2026 · substitui o parecer de 26/08/2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
