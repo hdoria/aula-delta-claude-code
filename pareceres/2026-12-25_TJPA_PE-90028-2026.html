@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parecer · TJPA · PE 90028/2026</title>
+<style>
+  /* ---- tokens: tema claro é sempre o padrão; escuro só com data-theme="dark" ---- */
+  :root{
+    --bg:#faf9f7; --surface:#ffffff; --line:#e3e0da; --line-soft:#efece7;
+    --ink:#1a1917; --ink-2:#55504a; --ink-3:#8a837a;
+    --accent:#1d4ed8;
+    --ok:#1f7a4d; --ok-bg:#e8f4ee;
+    --warn:#a8740d; --warn-bg:#fbf2df;
+    --info:#154360; --info-bg:#e6eef4;
+    --no:#b03a2e; --no-bg:#fbeae8;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  :root[data-theme="dark"]{
+    --bg:#131211; --surface:#1b1a18; --line:#302e2b; --line-soft:#252320;
+    --ink:#f2efe9; --ink-2:#b3aca2; --ink-3:#7d766d;
+    --accent:#93b4fe;
+    --ok:#6dba8d; --ok-bg:#16281f;
+    --warn:#e0aa3e; --warn-bg:#2b2211;
+    --info:#7fa9c9; --info-bg:#14222c;
+    --no:#e2705f; --no-bg:#2c1714;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:56px 24px 96px}
+
+  /* ---- marca ---- */
+  .brand{margin:0 0 28px}
+  .brand img{height:26px;width:auto;display:block;filter:invert(1);opacity:.8}
+  :root[data-theme="dark"] .brand img{filter:none;opacity:.9}
+
+  /* ---- cabeçalho ---- */
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+           text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  h1{font-family:var(--serif);font-size:clamp(28px,4.5vw,42px);line-height:1.15;
+     font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--ink-2);margin:0 0 40px;font-size:17px}
+
+  /* ---- veredito ---- */
+  .verdict{border:1px solid var(--line);border-left:4px solid var(--vc,var(--accent));
+           background:var(--vbg,var(--surface));border-radius:10px;
+           padding:24px 28px;margin:0 0 44px}
+  .verdict.ok  {--vc:var(--ok);  --vbg:var(--ok-bg)}
+  .verdict.warn{--vc:var(--warn);--vbg:var(--warn-bg)}
+  .verdict.info{--vc:var(--info);--vbg:var(--info-bg)}
+  .verdict.no  {--vc:var(--no);  --vbg:var(--no-bg)}
+  .verdict h2{margin:0 0 6px;font-size:22px;font-weight:650;color:var(--vc);
+              letter-spacing:-.01em;font-family:var(--sans);
+              display:flex;align-items:center;gap:10px}
+  .verdict h2 .ico{font-size:19px;line-height:1}
+  .verdict p{margin:0;color:var(--ink-2)}
+
+  /* ---- seções ---- */
+  section{margin:0 0 48px}
+  h2.sec{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.1em;
+         text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;
+         padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h2.sec .n{font-family:var(--mono);color:var(--accent);margin-right:10px}
+
+  /* ---- ficha ---- */
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+         gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+         overflow:hidden}
+  .fact{background:var(--surface);padding:16px 18px;outline:1px solid var(--line)}
+  .fact dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+           text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+  .fact dd{margin:0;font-size:15px;font-weight:520}
+
+  /* ---- tabelas ---- */
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;
+          background:var(--surface)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+     text-transform:uppercase;color:var(--ink-3);font-weight:500;
+     padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .src{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+       display:block;margin-top:3px}
+
+  /* ---- selos de situação ---- */
+  .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+       letter-spacing:.06em;padding:3px 9px;border-radius:5px;white-space:nowrap}
+  .tag.ok  {color:var(--ok);  background:var(--ok-bg)}
+  .tag.warn{color:var(--warn);background:var(--warn-bg)}
+  .tag.info{color:var(--info);background:var(--info-bg)}
+  .tag.no  {color:var(--no);  background:var(--no-bg)}
+  .missing{color:var(--ink-3);font-style:italic}
+
+  /* ---- preço ---- */
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;
+          margin:0 0 22px}
+  .price{border:1px solid var(--line);border-radius:10px;background:var(--surface);
+         padding:20px}
+  .price .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+              text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+  .price .val{font-family:var(--serif);font-size:30px;font-weight:600;
+              letter-spacing:-.02em;line-height:1}
+  .price .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+  .price.target{border-color:var(--accent)}
+  .price.target .val{color:var(--accent)}
+
+  /* ---- callout ---- */
+  .note-box{border:1px solid var(--line);border-left:3px solid var(--warn);
+            background:var(--surface);border-radius:8px;padding:16px 20px;
+            font-size:14.5px;color:var(--ink-2);margin:22px 0 0}
+
+  ul.checks{list-style:none;padding:0;margin:0}
+  ul.checks li{padding:12px 0 12px 26px;border-bottom:1px solid var(--line-soft);
+               position:relative}
+  ul.checks li:last-child{border-bottom:0}
+  ul.checks li::before{content:"";position:absolute;left:6px;top:19px;width:6px;height:6px;
+                       border-radius:50%;background:var(--ink-3)}
+
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
+         font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+         display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media print{
+    body{background:#fff}
+    .wrap{padding:0;max-width:none}
+    .scroll,.verdict,.price,.facts{break-inside:avoid}
+    .brand img{filter:invert(1);opacity:1}
+  }
+  .banner{border:1px solid var(--warn);background:var(--warn-bg);border-radius:8px;padding:14px 18px;margin:0 0 28px;font-size:14.5px}
+  .banner p{margin:0 0 8px}.banner p:last-child{margin:0}.banner strong{color:var(--warn)}
+  .grp td{background:var(--line-soft);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:9px 16px;font-weight:600}
+  .price .val{font-size:25px;line-height:1.15}
+  .price.blocked .val{color:var(--ink-3);font-size:20px;font-style:italic}
+  .note-box.no{border-left-color:var(--no)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="brand"><img src="data:image/png;base64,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" alt="Delta"></p>
+
+  <p class="eyebrow">Parecer de participação · 25/12/2026</p>
+  <h1>Tribunal de Justiça do Estado do Pará</h1>
+  <p class="sub">Pregão Eletrônico 90028/2026 · sessão pública em 03/08/2026, 09h00</p>
+  <div class="banner">
+    <p><strong>Sessão encerrada há 144 dias.</strong> Este parecer é histórico: mostra o que faltava, não serve para decidir entrada. Resultado do certame: não localizado nos arquivos da pasta.</p>
+    <p><strong>Substitui o parecer de 26/08/2026.</strong> O veredito é o mesmo. As correções estão no fim da seção 05.</p>
+    <p><strong>Material didático.</strong> A Norte Software é fictícia e seus documentos não têm valor legal. O edital é real.</p>
+  </div>
+  <div class="verdict no">
+    <h2><span class="ico">❌</span>NÃO PARTICIPAR</h2>
+    <p>Bloqueio econômico-financeiro nos dois lotes. O item 3.3.4.2 do TR pede patrimônio líquido ou capital social de 10% do estimado: R$&nbsp;5.434.439,24 no Lote 1 e R$&nbsp;667.175,41 no Lote 2. A Norte comprova R$&nbsp;80.000,00 e não tem balanço. Mesmo habilitada, ela não tem as três certificações que o item 4.3.9 cobra logo após a contratação.</p>
+  </div>
+
+<section>
+<h2 class="sec"><span class="n">01</span>Identificação do certame</h2>
+<dl class="facts"><div class="fact"><dt>Objeto</dt><dd>Desenvolvimento, sustentação e evolução de sistemas, por alocação de perfis sem dedicação exclusiva<span class="src">item 2.1 do Edital</span></dd></div><div class="fact"><dt>Processo / UASG</dt><dd>SEI 0006513-28.2026.8.14.0900 · 925942<span class="src">capa do Edital</span></dd></div><div class="fact"><dt>Modalidade</dt><dd>Pregão eletrônico, menor preço por lote, modo aberto. Não é registro de preços<span class="src">capa do Edital</span></dd></div><div class="fact"><dt>Valor global estimado</dt><dd>R$&nbsp;61.016.146,51<span class="src">capa do Edital</span></dd></div><div class="fact"><dt>Lote 1 · Desenvolvimento</dt><dd>R$&nbsp;54.344.392,41 · até 62 profissionais em 16 perfis<span class="src">item 1.2.1 do TR</span></dd></div><div class="fact"><dt>Lote 2 · Teste e Qualidade</dt><dd>R$&nbsp;6.671.754,10 · até 9 profissionais em 3 perfis<span class="src">item 1.2.1 do TR</span></dd></div><div class="fact"><dt>Dois lotes à mesma empresa</dt><dd>Vedado, inclusive no mesmo grupo econômico<span class="src">item 3.2.3.1 do TR</span></dd></div><div class="fact"><dt>Vigência</dt><dd>24 meses, prorrogável até 10 anos<span class="src">itens 5.1 e 5.2 do TR</span></dd></div><div class="fact"><dt>Remuneração</dt><dd>Fator K único sobre salários-base, teto de 3,31<span class="src">item 3.3.9.1 do TR</span></dd></div><div class="fact"><dt>Volume garantido</dt><dd>Nenhum mínimo em desenvolvimento e testes: paga-se por ordem de serviço<span class="src">item 1.3.1 do TR</span></dd></div><div class="fact"><dt>Tratamento ME/EPP</dt><dd>Sem lote exclusivo. O Edital prevê empate ficto de 5%, com condições<span class="src">itens 3.5, 4.6 e 6.20 do Edital</span></dd></div><div class="fact"><dt>Consórcio e subcontratação</dt><dd>Vedados<span class="src">itens 3.2.4 e 3.2.5 do TR</span></dd></div><div class="fact"><dt>Garantia contratual</dt><dd>5% do valor anual<br>Lote 1: R$&nbsp;1.358.609,81<br>Lote 2: R$&nbsp;166.793,85<span class="src">itens 6.1 e 6.1.1 do TR</span></dd></div><div class="fact"><dt>Inexequibilidade</dt><dd>K abaixo de 1 desclassifica. Abaixo de 50% do orçado, há diligência<span class="src">item 3.3.12 do TR; item 7.9 do Edital</span></dd></div></dl>
+</section>
+
+<section>
+<h2 class="sec"><span class="n">02</span>Cruzamento requisito a requisito</h2>
+<p style="margin:0 0 18px;color:var(--ink-2)">De 32 requisitos: 13 atendidos, 1 parcial, 8 não atendidos e 10 sem documento localizado. Valores de 10% e 16,66% calculados sobre o estimado de cada lote.</p><div class="scroll"><table><thead><tr><th>Requisito</th><th>Exigido</th><th>Comprovado pela Norte</th><th>Documento</th><th>Situação</th></tr></thead><tbody>
+<tr class="grp"><td colspan="5">Qualificação econômico-financeira · itens 3.3.4.1 a 3.3.4.4 cumulativos (item 3.3.5 do TR)</td></tr>
+<tr><td>PL ou capital social mínimo<span class="src">item 3.3.4.2 do TR</span></td><td>10% do total estimado<br>Lote 1: R$&nbsp;5.434.439,24<br>Lote 2: R$&nbsp;667.175,41</td><td>R$&nbsp;80.000,00 de capital social<span class="src">Lote 1 exige 68 vezes isso; Lote 2, 8,3 vezes</span></td><td>08-simplificada</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr><td>Balanço e demonstrações contábeis dos 2 últimos exercícios<span class="src">itens 3.3.3.2 a 3.3.3.2.3 do TR</span></td><td>ECD transmitida ao SPED ou, se não obrigada, registro na Junta, com assinatura do contador e do representante legal</td><td>ausentes na documentação</td><td>—</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr><td>LG, SG e LC superiores a 1,0<span class="src">item 3.3.4.1 do TR</span></td><td>os três índices</td><td class="missing">não localizado na documentação da empresa; não calculáveis sem balanço</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>CCL ou capital de giro<span class="src">item 3.3.4.3 do TR</span></td><td>16,66% do valor anual do lote<br>Lote 1: R$&nbsp;4.526.887,89<br>Lote 2: R$&nbsp;555.757,12</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>PL de ao menos 1/12 dos contratos vigentes, com declaração<span class="src">itens 3.3.4.4 e 3.3.4.4.1 do TR</span></td><td>PL apurado e relação de compromissos</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr class="grp"><td colspan="5">Qualificação técnica · os dois lotes</td></tr>
+<tr><td>Desenvolvimento, manutenção ou sustentação, da concepção à documentação<span class="src">item 3.3.7.1.1 do TR</span></td><td>execução comprovada</td><td>A1: concepção, projeto, desenvolvimento, testes, implantação e documentação. A2: também sustentação e evolução</td><td>A1, A2</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Metodologias de desenvolvimento, preferencialmente ágeis<span class="src">item 3.3.7.1.2 do TR</span></td><td>Scrum, Kanban, XP, TDD, FDD ou equivalente</td><td>Scrum no A1; Scrum, Kanban e TDD no A2</td><td>A1, A2</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Integração, versionamento, controle de mudanças e backlog<span class="src">item 3.3.7.1.3 do TR</span></td><td>atuação comprovada</td><td>API REST e backlog nos dois; Git e release plan no A2<span class="src">controle de mudanças não aparece nomeado nos atestados</span></td><td>A1, A2</td><td><span class="tag warn">PARCIAL</span></td></tr>
+<tr><td>Processos baseados em modelo de maturidade<span class="src">item 3.3.7.1.4 do TR</span></td><td>CMMI, MPS.BR ou equivalente, com métricas</td><td>não consta em nenhum atestado</td><td>—</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr><td>Segurança e desenvolvimento seguro<span class="src">item 3.3.7.1.5 do TR</span></td><td>Security by Design, DevSecOps, família ISO/IEC 27000</td><td>não consta em nenhum atestado</td><td>—</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr><td>Emitente do atestado<span class="src">item 3.3.7 do TR</span></td><td>pessoa jurídica de direito público ou privado</td><td>ILS e Cia. Ribeira, ambas de direito privado</td><td>A1, A2</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Métrica nativa, sem UST e sem conversão<span class="src">item 3.3.7.2.4 do TR</span></td><td>só PF, perfis ou horas</td><td>A1 em PF. A2 em horas, com UST citada só como equivalência</td><td>A1, A2</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Atestado não pode se limitar a help desk ou suporte<span class="src">item 3.3.7.3.1 do TR</span></td><td>desenvolvimento ou sustentação de software</td><td>A1 e A2 são de software. O A3 é service desk e fica fora</td><td>A1, A2</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr class="grp"><td colspan="5">Qualificação técnica · volume por lote, em 12 meses</td></tr>
+<tr><td>Lote 1: volume mínimo em tecnologia do ambiente do TJPA<span class="src">item 3.3.7.2.1 do TR</span></td><td>433 PF <em>ou</em> 29 perfis <em>ou</em> 5.192 horas</td><td><strong>1.400 PF</strong> no A1 (3,2 vezes o mínimo)<span class="src">alternativa: A2, 14.400 h ÷ 24 meses × 12 = 7.200 h, 1,4 vez o mínimo. Java e PostgreSQL constam no anexo de tecnologias</span></td><td>A1 ou A2</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Lote 2: volume mínimo de teste e qualidade<span class="src">item 3.3.7.2.2 do TR</span></td><td>5 perfis de QA <em>ou</em> 792 horas de teste</td><td>testes citados como atividade, sem horas nem perfis em separado</td><td>—</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr class="grp"><td colspan="5">Certificações da contratada · obrigação de execução, não de habilitação (item 4.3.9 do TR e esclarecimento do TJPA)</td></tr>
+<tr><td>ISO/IEC 27001<span class="src">itens 4.3.9.1 e 4.3.10.1 do TR</span></td><td>em nome da empresa, sem equivalente, até 30 dias corridos após a reunião inicial</td><td>não possui</td><td>contexto, seção 4</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr><td>ISO 37301 ou equivalente auditada<span class="src">itens 4.3.9.2 e 4.3.10.1 do TR</span></td><td>mesmo prazo; ISO/IEC 20000-1 sozinha não serve, segundo o esclarecimento</td><td>não possui</td><td>contexto, seção 4</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr><td>CMMI nível 3 ou MPS-BR SW nível C<span class="src">itens 4.3.9.3 e 4.3.10.2 do TR</span></td><td>até 60 dias corridos após a assinatura</td><td>não possui</td><td>contexto, seção 4</td><td><span class="tag no">NÃO ATENDE</span></td></tr>
+<tr class="grp"><td colspan="5">Habilitação jurídica, fiscal e trabalhista · validade na sessão de 03/08/2026</td></tr>
+<tr><td>CNPJ<span class="src">item 8.20.1 do Edital</span></td><td>inscrição ativa</td><td>ativa</td><td>01-cnpj</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Contrato social em vigor, com alterações<span class="src">itens 8.19.3 e 8.19.8 do Edital</span></td><td>registrado na Junta</td><td class="missing">não localizado na documentação da empresa; há só a certidão simplificada</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>Fazenda Nacional e Dívida Ativa<span class="src">item 8.20.2 do Edital</span></td><td>certidão válida</td><td>negativa, até 28/01/2027</td><td>02-rfb</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>FGTS<span class="src">item 8.20.3 do Edital</span></td><td>certificado válido</td><td>regular até 30/08/2026<span class="src">vencido hoje</span></td><td>03-fgts</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Justiça do Trabalho<span class="src">item 8.20.4 do Edital</span></td><td>certidão válida</td><td>negativa, até 28/01/2027</td><td>04-trabalhista</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Fazenda Estadual<span class="src">itens 8.20.5 e 8.20.6 do Edital</span></td><td>regularidade ou isenção</td><td>isenta, sem pendência, até 28/01/2027</td><td>06-estadual</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Fazenda Municipal<span class="src">item 8.20.5 do Edital</span></td><td>certidão válida</td><td>quite, até 30/09/2026<span class="src">vencida hoje</span></td><td>05-municipal</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Certidão negativa de falência<span class="src">item 3.3.3.1 do TR</span></td><td>emitida há até 60 dias ou no prazo do documento</td><td>nada consta, emitida em 01/08/2026, até 28/01/2027</td><td>07-civil</td><td><span class="tag ok">ATENDE</span></td></tr>
+<tr><td>Credenciamento no SICAF<span class="src">itens 3.1 e 3.1.1 do Edital</span></td><td>até o 3º dia útil antes da data prevista para receber propostas</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr class="grp"><td colspan="5">Declarações</td></tr>
+<tr><td>Pleno conhecimento do objeto<span class="src">item 3.3.6 do TR</span></td><td>declaração formal</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>Disponibilidade para alocar os perfis<span class="src">item 3.3.16 do TR</span></td><td>declaração formal</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>Trabalho de menores (art. 7º, XXXIII, da Constituição)<span class="src">item 3.3.2.6 do TR</span></td><td>declaração</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>Reserva de cargos para pessoa com deficiência e reabilitado<span class="src">item 8.8 do Edital</span></td><td>declaração no sistema, sob pena de inabilitação</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>Custos trabalhistas integrais na proposta<span class="src">item 8.9 do Edital</span></td><td>declaração, sob pena de desclassificação</td><td class="missing">não localizado na documentação da empresa</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr class="grp"><td colspan="5">Requisitos sem ocorrência no edital</td></tr>
+<tr><td>Anos mínimos de experiência da empresa<span class="src">não localizado no texto extraído</span></td><td>não localizado no texto extraído</td><td>empresa aberta em 12/03/2018</td><td>01-cnpj</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+<tr><td>Vistoria técnica<span class="src">não localizado no texto extraído</span></td><td>não localizado no texto extraído</td><td>—</td><td>—</td><td><span class="tag warn">NÃO LOCALIZADO</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2 class="sec"><span class="n">03</span>Lacunas e pendências</h2>
+<p style="margin:0 0 12px;color:var(--ink-2)">Para este certame o prazo acabou em 03/08/2026. A lista vale como preparação para os próximos.</p><ul class="checks"><li><strong>Renovar agora FGTS e certidão municipal.</strong> Venceram em 30/08/2026 e 30/09/2026. As certidões federal, trabalhista, estadual e de falência vencem em 28/01/2027, daqui a 34 dias.</li><li><strong>Registrar o balanço dos dois últimos exercícios.</strong> Sem ele, o próprio item do balanço e outros três requisitos econômicos ficam sem prova. É a pendência que mais destrava editais.</li><li><strong>Definir o porte de edital que a empresa disputa.</strong> Com R$&nbsp;80.000,00 de capital, uma regra de 10% limita a Norte a contratos estimados em até R$&nbsp;800.000,00, salvo se o patrimônio líquido, ainda desconhecido, for maior.</li><li><strong>Decidir sobre ISO/IEC 27001, ISO 37301 e CMMI ou MPS-BR.</strong> O TR diz que os prazos pós-contrato não servem para começar do zero (itens 4.3.10.1.1 e 4.3.10.2.1). A certificação precisa existir antes da disputa.</li><li><strong>Pedir atestados mais completos.</strong> Se for verdade no serviço prestado, o emitente deve registrar processo de maturidade, práticas de segurança, controle de mudanças e horas de teste em separado.</li><li><strong>Separar contrato social e comprovante do SICAF.</strong> Nenhum dos dois está na documentação mapeada.</li><li><strong>Preencher a seção 5 do contexto.</strong> Faltam tributos, overhead, margem alvo, regime de contratação e custo por perfil.</li></ul>
+</section>
+
+<section>
+<h2 class="sec"><span class="n">04</span>Sugestão de preço</h2>
+<div class="prices">
+<div class="price blocked"><p class="lbl">Break-even da Norte</p><p class="val">não calculado</p><p class="note">Faltam os parâmetros de custo.</p></div>
+<div class="price blocked"><p class="lbl">Piso defensável</p><p class="val">não calculado</p><p class="note">Depende do custo comprovável em diligência.</p></div>
+<div class="price blocked"><p class="lbl">Alvo</p><p class="val">não calculado</p><p class="note">Depende da margem definida pela empresa.</p></div></div>
+<div class="note-box no" style="margin:0 0 22px"><strong>Precificação bloqueada.</strong> O contexto da empresa não informa tributos, overhead, margem alvo, regime de contratação nem custo por perfil. Qualquer lance sugerido aqui seria invenção. Abaixo está só a conta do edital para o Lote 1.</div>
+<div class="scroll"><table><thead><tr><th>Linha</th><th>Fórmula</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Massa salarial mensal</td><td>quantidade máxima × salário-base, 16 perfis</td><td>R$&nbsp;684.093,56</td></tr>
+<tr><td>Valor mensal no teto</td><td>× Fator K 3,31</td><td>R$&nbsp;2.264.349,68</td></tr>
+<tr><td>Valor total no teto</td><td>× 24 meses</td><td>R$&nbsp;54.344.392,41</td></tr>
+<tr><td>Indício de inexequibilidade</td><td>50% do orçado, K 1,655</td><td>R$&nbsp;27.172.196,21</td></tr>
+<tr><td>Desclassificação direta</td><td>K abaixo de 1,000</td><td>R$&nbsp;16.418.245,44</td></tr>
+<tr><td>Intervalo mínimo entre lances</td><td>0,30% do valor do lote</td><td>R$&nbsp;163.033,18</td></tr>
+</tbody></table></div>
+<div class="note-box"><strong>Como a disputa funciona.</strong> O lance é o valor global do lote, e o Fator K resultante precisa ser igual para todos os perfis (item 3.3.9.1 do TR). O esclarecimento do TJPA admite mais de duas casas decimais no K. Plantão, sobreaviso, hora extra e adicional noturno já devem estar no preço (itens 4.4.20 e 4.4.20.1 do TR).</div>
+</section>
+
+<section>
+<h2 class="sec"><span class="n">05</span>Riscos e observações</h2>
+<ul class="checks"><li><strong>Certificações viram sanção.</strong> Sem ISO/IEC 27001 e ISO 37301 no prazo, a inexecução parcial é imediata, com processo para multa e bloqueio de acessos (itens 4.3.12 e 4.3.12.1.1). Sem CMMI ou MPS-BR, a glosa é de 10% da fatura mensal, sem devolução, até o limite de 180 dias (item 4.3.11). No teto do Lote 1, são R$&nbsp;226.434,97 por mês.</li><li><strong>O volume do A1 pode gerar diligência.</strong> São 1.400 PF em 12 meses com 2 desenvolvedores júnior. A 160 horas por mês (jornada do TR), são 3.840 horas, ou 2,7 horas por PF. A referência do contexto é de 10 horas por PF. O item 3.3.13 do TR permite pedir contratos, ordens de serviço e termos de aceite. O A2, em horas, cobre o mínimo do Lote 1 sozinho.</li><li><strong>Mesmo nome nos dois lados do A1.</strong> Helena Vasconcelos assina pelo ILS e é a sócia administradora da Norte. Confirme se é homonímia antes de usar o atestado.</li><li><strong>Redação ambígua no item 3.3.7.1.</strong> Os cinco pontos devem ser comprovados "de forma cumulativa ou não". Isso decide se maturidade e segurança são obrigatórias na habilitação. O TJPA esclareceu que uma certificação MPS.BR válida supre o item 3.3.7.1.4, mas não localizamos resposta sobre a cumulatividade.</li><li><strong>Escala.</strong> O Lote 1 admite até 62 profissionais e a Norte tem 28 pessoas. A demanda é por ordem de serviço, sem mínimo garantido em desenvolvimento, mas a sustentação exige equipe permanente (item 1.3.1 do TR).</li><li><strong>Garantia.</strong> No Lote 1, equivale a 17 vezes o capital social. O seguro-garantia precisa sair antes da assinatura (item 6.2 do TR). As outras modalidades têm 10 dias úteis após a assinatura (item 6.3).</li><li><strong>Empate ficto de EPP.</strong> O item 6.20 do Edital dá à EPP até 5% acima do melhor lance o direito de cobrir a oferta. O item 4.6 condiciona isso aos §§ 1º a 3º do art. 4º da Lei 14.133/2021. O edital não transcreve esses parágrafos: confira a aplicação a um lote deste valor.</li><li><strong>Recurso.</strong> Prazo de 3 dias úteis, com intenção manifestada na hora, sob pena de preclusão (itens 10.2 e 10.3.1 do Edital).</li></ul>
+<div class="note-box"><strong>O que mudou desde o parecer de 26/08/2026.</strong>
+<br>1. Entraram as três certificações do item 4.3.9 do TR, que não eram citadas.
+<br>2. O parecer anterior dizia que o porte de EPP não gerava empate ficto. O item 6.20 do Edital prevê o contrário, com condições.
+<br>3. A certidão de falência vem do item 3.3.3.1 do TR, não do 8.19 do Edital.
+<br>4. O balanço exigido é o dos dois últimos exercícios, não um só.
+<br>5. Entraram a desclassificação por K abaixo de 1, o contrato social, o SICAF, as declarações e as respostas do arquivo de esclarecimentos.
+<br>6. Integração, versionamento e controle de mudanças passou de atendido para parcial.</div>
+</section>
+
+<section>
+<h2 class="sec"><span class="n">06</span>Preço médio de mercado para um contrato como este</h2>
+<p style="margin:0 0 20px;color:var(--ink-2)">A base é o Estudo de Referenciamento Salarial, anexo ao edital, que cita a faixa do TCU para contratos de alta complexidade no Judiciário. Valores do Lote 1.</p>
+<div class="prices"><div class="price"><p class="lbl">Faixa de referência</p><p class="val">K 1,94 a 2,85</p><p class="note">Alta complexidade no Judiciário.<span class="src">Acórdão 371/2022-TCU-Plenário, citado no Estudo, item 4</span></p></div>
+<div class="price target"><p class="lbl">Média de mercado</p><p class="val">K 2,395</p><p class="note">Ponto médio da faixa, não média de contratos apurados.</p></div>
+<div class="price"><p class="lbl">Contrato inteiro nessa média</p><p class="val">R$&nbsp;39,3 mi</p><p class="note">72,4% do estimado, ou R$&nbsp;1.638.404,08 por mês.</p></div></div><div class="scroll"><table><thead><tr><th>Cenário</th><th>Fator K</th><th>Mensal</th><th>Total em 24 meses</th><th>% do estimado</th><th>Fonte</th></tr></thead><tbody>
+<tr><td>Desclassificação direta (abaixo de)</td><td>1,000</td><td>R$&nbsp;684.093,56</td><td>R$&nbsp;16.418.245,44</td><td>30,2%</td><td class="src" style="display:table-cell">item 3.3.12 do TR</td></tr><tr><td>Indício de inexequibilidade (abaixo de)</td><td>1,655</td><td>R$&nbsp;1.132.174,84</td><td>R$&nbsp;27.172.196,20</td><td>50,0%</td><td class="src" style="display:table-cell">item 7.9 do Edital, 50% do orçado</td></tr><tr><td>Piso da faixa de mercado</td><td>1,940</td><td>R$&nbsp;1.327.141,51</td><td>R$&nbsp;31.851.396,15</td><td>58,6%</td><td class="src" style="display:table-cell">Acórdão 371/2022-TCU-Plenário</td></tr><tr><td>Necessidade técnica declarada</td><td>2,100</td><td>R$&nbsp;1.436.596,48</td><td>R$&nbsp;34.478.315,42</td><td>63,4%</td><td class="src" style="display:table-cell">Estudo de Referenciamento Salarial, item 4.1</td></tr><tr style="background:var(--info-bg)"><td><strong>Média de mercado</strong></td><td><strong>2,395</strong></td><td><strong>R$&nbsp;1.638.404,08</strong></td><td><strong>R$&nbsp;39.321.697,83</strong></td><td><strong>72,4%</strong></td><td class="src" style="display:table-cell">ponto médio de 1,94 e 2,85</td></tr><tr><td>Teto da faixa de mercado</td><td>2,850</td><td>R$&nbsp;1.949.666,65</td><td>R$&nbsp;46.791.999,50</td><td>86,1%</td><td class="src" style="display:table-cell">Acórdão 371/2022-TCU-Plenário</td></tr><tr><td>Teto do edital</td><td>3,310</td><td>R$&nbsp;2.264.349,68</td><td>R$&nbsp;54.344.392,41</td><td>100,0%</td><td class="src" style="display:table-cell">item 3.3.9.1 do TR</td></tr>
+</tbody></table></div>
+<div class="note-box"><strong>O que compõe o multiplicador.</strong> Sobre o salário-base, o Estudo (item 4.1) soma encargos de 75% a 85%, benefícios de 15% a 20%, custos indiretos e tributos perto de 15% e margem com contingência perto de 10%. Conclui por um fator acima de 2,10. Quem oferta menos em regime CLT está comprimindo uma dessas parcelas.</div>
+<div class="note-box"><strong>O teto tem folga.</strong> O K de 3,31 fica 16% acima do topo da faixa do TCU. O tribunal o atribui à pesquisa de preços do Mapa Referencial e cita ainda a conta vinculada e os encargos locais de Belém.</div>
+<div class="note-box"><strong>Fontes que faltam na pasta.</strong> O Mapa Referencial de Preços e o valor do contrato anterior (nº 008/2021, Resource Americana Ltda.) estão no Portal da Transparência do TJPA, segundo os esclarecimentos. Os números não constam nos arquivos recebidos e não entraram na conta.</div>
+<div class="note-box no"><strong>Duas ressalvas.</strong> A composição do Estudo parte de encargos CLT, e o edital aceita também PJ e cooperativa (item 3.3.9.2 do TR). Se a Norte usa outro regime, que o contexto não informa, essa média não representa o custo dela. E média de mercado mostra onde a disputa costuma parar, não se a empresa aguenta chegar lá: não é recomendação de lance.</div>
+</section>
+
+<p style="font-size:13px;color:var(--ink-3)">Numeração: o Estudo de Referenciamento Salarial é o Anexo IV na lista do Edital (item 13.10.4) e o Anexo III dentro do TR. A lista de tecnologias é o Anexo V no Edital e o Anexo IV no TR.</p>
+<footer><span>Norte Software Ltda. · CNPJ 32.847.119/0001-64 · material didático sem valor legal</span><span>Gerado por edital-delta · 25/12/2026</span></footer>
+</div>
+</body>
+</html>
